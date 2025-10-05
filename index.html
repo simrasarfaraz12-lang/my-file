@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sweet Treats Bakery</title>
+  <style>
+    /* General Styles */
+    body
+    
+    {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #5c4033; /* dark brown base */
+      text-align: center;
+      color: #fff;
+      background-image: url('https://images.vexels.com/media/users/3/166260/isola');
+      background-size: cover;
+      background-repeat: repeat;
+      background-attachment: fixed;
+    }
+
+
+.item h3 {
+  color: #ffffff !important;
+  margin-top: 5px;
+  font-weight: 600;
+  text-align: right;
+}
+
+    .contact {
+  background: rgba(255, 243, 224, 0.1);
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.contact h1 {
+  color: #ffcc80;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  max-width: 500px;
+  margin: 0 auto;
+  background: rgba(93, 64, 55, 0.6);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.contact input,
+.contact textarea {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  background: #fff3e0;
+  color: #5c4033;
+  resize: none;
+}
+
+.contact input::placeholder,
+.contact textarea::placeholder {
+  color: #5c4033;
+}
+
+.contact button {
+  background: #ff4d4d;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition:0.3s;
+}
+
+.contact button:hover {
+  background: #cc0000;
+}
+
+    .about {
+  padding: 60px 40px;
+  background: rgba(255, 243, 224, 0.1);
+  text-align: center;
+}
+.about-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.about-content img {
+  width: 350px;
+  height: 300px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+  object-fit: cover;
+}
+.about-content p {
+  max-width: 600px;
+  font-size: 1.1rem;
+  color: #fff3e0;
+  line-height: 1.7;
+  text-align: left;
+}
+.about h1 {
+  color: #ffcc80;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+
+    html {
+  scroll-behavior: smooth;
+}
+
+    .team {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding: 40px;
+}
+
+.team-member {
+  background: #fff3e0;
+  color: #5c4033;
+  text-align: center;
+  border-radius: 15px;
+  padding: 20px;
+  width: 250px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.team-member img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.team-member:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+.team-member h3 {
+  margin-bottom: 5px;
+  color: #5c4033;
+}
+
+.team-member p {
+  color: #8d6e63;
+  font-weight: 500;
+}
+
+
+    /* Navbar */
+    nav {
+      background-color: #6d4c41; /* Dark Brown */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+    }
+
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff3e0;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li {
+      display: inline;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff3e0;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffcc80;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 90vh;
+      background: 
+        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url('assests/images/back.jpg') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+    .item h3 {
+  color: #ffffff !important;
+  margin-top: 10px;
+  font-weight: 600;
+  text-align: right;
+}
+    .stars {
+  color: #FFD700; /* bright yellow */
+  font-size: 1.2rem;
+  margin: 8px 0;
+}
+
+    .hero h1 {
+      font-size: 3.5rem;
+      color: #fff3e0;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 20px 40px;
+      border: 3px solid #ffcc80;
+      border-radius: 15px;
+      background: rgba(109, 76, 65, 0.6);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    /* Section Titles */
+    h1 {
+      text-align: center;
+      margin: 40px 0 20px;
+      color: #ffcc80;
+    }
+
+    /* Grid Products */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 0 40px 40px;
+    }
+
+    .item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .item:hover img {
+      transform: scale(1.1);
+    }
+
+.item h3 {
+  color: black !important;
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+
+    .hover-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .item:hover .hover-box {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .price {
+      color: black;
+  text-align: center;
+  font-weight: bold;
+  background-color:white;
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 6px;
+  margin-top: 5px;
+
+    }
+
+    .btn {
+      margin-top: 8px;
+      display: inline-block;
+      background: #ff4d4d;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #cc0000;
+    }
+    .team {
+  padding: 60px 40px;
+  background: rgba(255, 243, 224, 0.1);
+  text-align: center;
+}
+
+.team h1 {
+  color: #ffcc80;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  font-size: 2rem;
+}
+
+.team-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.team-member {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  width: 250px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.team-member:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+.team-member img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.team-member h3 {
+  margin: 10px 0 5px;
+  color: #fff3e0;
+}
+
+.team-member p {
+  color: #ffcc80;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.item h3 {
+  color: black;
+  text-align: center;
+  margin: 10px 0 5px;
+}
+
+.price {
+  color: black;
+  font-weight: bold;
+  text-align: center;
+}
+
+.stars {
+  color: #FFD700; /* bright yellow stars */
+  font-size: 1.2rem;
+  margin: 8px 0;
+  text-align: center;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Sweet Treats Bakery</div>
+    <ul>
+      <li><a href="#">Home</a></li>
+<li><a href="#about">About</a></li>
+      <li><a href="#">Menu</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Welcome to Sweet Treats Bakery</h1>
+  </section>
+
+  <!-- Cakes Section -->
+      <section id="about">
+
+  <h1>Our Special Cakes</h1>
+  <div class="grid">
+    <div class="item"><img src="assests/images/Milky-Malt-Cake-2-lb-from-Kababjees-Bakers.jpg.webp"><h3>Milky Malt cake</h3><div class="hover-box"><div class="price">Rs. 1200</div><a href="#" class="btn">Add to Cart</a></div></div>
+    <div class="item"><img src="assests/images/lotus.jpg"><h3>Lotus Cake</h3><div class="hover-box"><div class="price">Rs. 1000</div><a href="#" class="btn">Add to Cart</a></div></div>
+    <div class="item"><img src="assests/images/Red-Velvet.jpg"><h3>Red Velvet</h3><div class="hover-box"><div class="price">Rs. 1500</div><a href="#" class="btn">Add to Cart</a></div></div>
+    <div class="item"><img src="assests/images/black.jpg"><h3>Black Forest</h3><div class="hover-box"><div class="price">Rs. 1400</div><a href="#" class="btn">Add to Cart</a></div></div>
+    <div class="item"><img src="assests/images/pc.jpg"><h3>pineapple cake</h3><div class="hover-box"><div class="price">Rs. 1100</div><a href="#" class="btn">Add to Cart</a></div></div>
+    <div class="item"><img src="assests/images/belgian.jpg"><h3>Belgian cake</h3><div class="hover-box"><div class="price">Rs. 400</div><a href="#" class="btn">Add to Cart</a></div></div>
+    <div class="item"><img src="assests/images/cheese cakes.jpg"><h3>Cheesecake</h3><div class="hover-box"><div class="price">Rs. 1600</div><a href="#" class="btn">Add to Cart</a></div></div>
+    <div class="item"><img src="assests/images/Strawberry-Cake-2-lb-from-Kababjees-Bakers.jpg.webp"><h3>Strawberry Cake</h3><div class="hover-box"><div class="price">Rs. 1300</div><a href="#" class="btn">Add to Cart</a></div></div>
+  </div>
+    <h1>Our Sweet Story</h1>
+  <div class="about-content">
+    <img src="assests/images/bakery.webp" alt="Baker Decorating Cake">
+    <p>
+      At <strong>Sweet Treats Bakery</strong>, every dessert tells a story of love and passion.  
+      From freshly baked cakes to traditional mithai, our goal is to bring sweetness to every celebration.  
+      We believe that happiness is homemade — and every treat we create is made with care, creativity,  
+      and the finest ingredients. Come taste the magic that melts hearts and creates memories!
+    </p>
+  </div>
+</section>
+
+
+  <!-- Mithai Section -->
+  <h1>Our Special Mithai</h1>
+  <div class="grid">
+    <div class="item"><img src="assests/images/gulab jamun.jpg"><h3>Gulab Jamun</h3><div class="hover-box"><div class="price">Rs. 600/kg</div><a href="#" class="btn">Add to Cart</a></div></div>
+    <div class="item"><img src="assests/images/barfi.jpg"><h3>Barfi</h3><div class="hover-box"><div class="price">Rs. 700/kg</div><a href="#" class="btn">Add to Cart</a></div></div>
+    <div class="item"><img src="assests/images/rasgulla_5819.jpg"><h3>Rasgulla</h3><div class="hover-box"><div class="price">Rs. 550/kg</div><a href="#" class="btn">Add to Cart</a></div></div>
+    <div class="item"><img src="assests/images/laddo.jpg"><h3>Laddu</h3><div class="hover-box"><div class="price">Rs. 500/kg</div><a href="#" class="btn">Add to Cart</a></div></div>
+    <div class="item"><img src="assests/images/jalebi.jpg"><h3>Jalebi</h3><div class="hover-box"><div class="price">Rs. 400/kg</div><a href="#" class="btn">Add to Cart</a></div></div>
+    <div class="item"><img src="assests/images/halwa.jpg"><h3>Halwa</h3><div class="hover-box"><div class="price">Rs. 450/kg</div><a href="#" class="btn">Add to Cart</a></div></div>
+    <div class="item"><img src="assests/images/kaju katli.jpg"><h3>Kaju Katli</h3><div class="hover-box"><div class="price">Rs. 1200/kg</div><a href="#" class="btn">Add to Cart</a></div></div>
+    <div class="item"><img src="assests/images/soan papdi.jpg"><h3>Soan Papdi</h3><div class="hover-box"><div class="price">Rs. 350/kg</div><a href="#" class="btn">Add to Cart</a></div></div>
+  </div>
+<!-- Our Team Section -->
+ <section class="team" id="team">
+  <div class="team-header">
+    <h1>Our Team</h1>
+    <p>Meet the passionate people who make every treat special!</p>
+  </div>
+
+<section class="team" id="team">
+  <div class="team-container">
+    <div class="team-member">
+      <img src="assests/images/chef.png" alt="Chef Sarah Khan">
+      <h3>Sarah Khan</h3>
+      <p>Head Baker</p>
+    </div>
+    <div class="team-member">
+      <img src="assests/images/chef man.jpg" alt="Chef Ali Raza">
+      <h3>Ali Raza</h3>
+      <p>Pastry Expert</p>
+    </div>
+    <div class="team-member">
+      <img src="assests/images/noor.png" alt="Chef Fatima Noor">
+      <h3>Fatima Noor</h3>
+      <p>Decoration Artist</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+  <!-- Customer Reviews -->
+   <section id="about">
+
+<h1>What Our Customers Say</h1>
+<div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+  <div class="item" style="background:#6d4c41; color:#fff3e0; padding:20px;">
+    <p>“The chocolate cake was heavenly! So soft and rich in flavor. I’ll definitely order again.”</p>
+    <h2>✔</h2>
+    <h3>- Ayesha Malik</h3>
+  </div>
+  <div class="item" style="background:#6d4c41; color:#fff3e0; padding:20px;">
+    <p>“I love their mithai combos! Fresh, delicious, and beautifully packed.”</p>
+    <h2>😋😊</h2>
+    <h3>- Bilal Ahmed</h3>
+  </div>
+  <div class="item" style="background:#6d4c41; color:#fff3e0; padding:20px;">
+    <p>“Best bakery in town! The cupcakes are so cute and tasty. My kids love their cupcakes”</p>
+    <h2>♥♥</h2>
+    <h3>- Sana Tariq</h3>
+  </div>
+</div>
+
+<!-- Gallery Section -->
+<h1>Our Sweet Moments</h1>
+<div class="grid">
+  <div class="item"><img src="assests/images/1.webp" alt="Bakery"></div>
+  <div class="item"><img src="assests/images/3333.jpg" alt="staff"></div>
+  <div class="item"><img src="assests/images/222.webp" alt="Cupcakes"></div>
+  <div class="item"><img src="assests/images/44.jpg" alt="Mithai"></div>
+</div>
+
+<!-- Newsletter Section -->
+<section style="background:#6d4c41; text-align:center; padding:40px; margin-top:40px;">
+  <h2 style="color:#ffcc80;">Subscribe for Sweet Updates!</h2>
+  <p style="color:#fff3e0;">Get exclusive discounts and updates straight to your inbox.</p>
+  <form style="margin-top:20px;">
+    <input type="email" placeholder="Enter your email" required 
+           style="padding:10px 15px; border:none; border-radius:5px; width:250px;">
+    <button type="submit" 
+            style="padding:10px 20px; border:none; border-radius:5px; background:#ff4d4d; color:#fff; cursor:pointer;">
+      Subscribe
+    </button>
+  </form>
+</section>
+
+<!-- Footer -->
+
+
+  <!-- Contact -->
+<section class="contact" id="contact">
+  <h1>Contact Us</h1>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="4" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+<footer style="background:#3e2723; text-align:center; padding:20px; color:#fff3e0; margin-top:30px;">
+  <p>© 2025 Sweet Treats Bakery | Follow us on 
+    <a href="#" style="color:#ffcc80;">Instagram</a> & 
+    <a href="#" style="color:#ffcc80;">Facebook</a>
+  </p>
+</footer>
+
+
+
+
+</body>
+</html>
